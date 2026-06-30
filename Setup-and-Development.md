@@ -1,10 +1,11 @@
 # Setup and Development
 
+> Quick command reference for contributors. For full install instructions (system requirements, downloading binaries, first-run wizard) see [Installation-Guide](Installation-Guide) and [Quick-Start](Quick-Start).
+
 ## Prerequisites
 - Node.js 18+ and npm
-- Python 3.8+ with pip
+- Python 3.9-3.13 (only needed to run WNTR/Guardrails features — the in-app Setup Wizard can auto-install everything into `venv-wntr/`, no manual Python setup required)
 - Git
-- PostgreSQL (for `DATABASE_URL`)
 
 ## Install
 
@@ -12,26 +13,27 @@
 git clone https://github.com/Boorie-AI/boorie_cliente.git
 cd boorie_cliente
 npm install
-./setup-python-wntr.sh        # creates venv-wntr/ and configures PYTHON_PATH
 cp .env.example .env          # then edit .env
 npm run db:generate
 npm run db:push
 npm run dev
 ```
 
+Python/WNTR setup happens automatically the first time you run the app (Setup Wizard, see [WNTR-Python-Setup](WNTR-Python-Setup)) — there's no longer a standalone `setup-python-wntr.sh` script to run manually.
+
 ## Environment Variables
 
 Required (see `.env.example`):
-- `DATABASE_URL` — PostgreSQL connection string (`postgresql://user:pass@localhost:5432/dbname`)
+- `DATABASE_URL` — SQLite file path via Prisma (`provider = "sqlite"` in `prisma/schema.prisma`), e.g. `file:./dev.db` — **not** a PostgreSQL connection string despite the example in `.env.example` looking like one.
 - `VITE_MAPBOX_ACCESS_TOKEN` — Mapbox token for network visualization (https://account.mapbox.com/)
 
 Optional:
 - `VITE_DEFAULT_MAP_LNG` / `VITE_DEFAULT_MAP_LAT` / `VITE_DEFAULT_MAP_ZOOM` — default map view (defaults: -70.9, 42.35, 9)
 - `VITE_CLARITY_PROJECT_ID` / `VITE_CLARITY_ENABLED` — Microsoft Clarity analytics
-- `PYTHON_PATH` — Python executable with WNTR installed (auto-configured by setup script)
+- `PYTHON_PATH` — only needed if you manage your own Python environment instead of letting the Setup Wizard create `venv-wntr/`
 - `ENABLE_HARDWARE_ACCELERATION` — default true
 - `OLLAMA_BASE_URL` — base URL for a local Ollama instance used for chat and embeddings (defaults to `http://localhost:11434`; set this explicitly if Ollama runs on another host)
-- `MS_CLIENT_ID`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` — OAuth (optional)
+- `MS_CLIENT_ID`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` — OAuth (optional, see [Authentication](Authentication))
 
 ## Common Commands
 
@@ -50,9 +52,7 @@ Optional:
 
 ## Python / WNTR
 
-- `./setup-python-wntr.sh` — creates `venv-wntr/`, installs numpy/scipy/pandas/networkx/matplotlib/wntr, updates `.env`
-- `./activate-wntr.sh`, `./run-with-wntr.sh`, `./check-python-wntr.js`
-- On macOS, system Python causes code-signing crashes with NumPy/SciPy — always use the virtual environment.
+Handled automatically by the in-app Setup Wizard (`electron/handlers/setup.handler.ts`), which detects Python, creates `venv-wntr/`, and installs numpy/scipy/pandas/networkx/wntr plus the Guardrails/RAG stack (milvus-lite, nemoguardrails, langchain-ollama). See [WNTR-Python-Setup](WNTR-Python-Setup) for the full flow and manual setup instructions. On macOS, system Python causes code-signing crashes with compiled scientific libraries — always use the virtual environment.
 
 ## Testing
 
