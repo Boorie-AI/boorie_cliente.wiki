@@ -24,10 +24,10 @@
 - **Dependencies**: glibc, GTK 3.0+, the usual Electron/Chromium runtime libraries (see [Troubleshooting](#-troubleshooting) below)
 
 ### Python Requirements (for WNTR and the AI guardrails stack)
-- **Python**: 3.9, 3.10, 3.11, 3.12, or 3.13 (detected automatically — see [Python Environment Setup](#-python-environment-setup))
+- **Python**: 3.10, 3.11, 3.12, or 3.13 (detected automatically — see [Python Environment Setup](#-python-environment-setup))
 - **Packages installed automatically**: `numpy`, `scipy`, `pandas`, `networkx`, `wntr`, `milvus-lite`, `langchain-ollama`, `langchain-nvidia-ai-endpoints`, `nemoguardrails`
 
-You do **not** need to install Python yourself before running the pre-built installers — Boorie detects a system Python 3.9+ and sets up an isolated virtual environment for you on first launch (details below). Python is only a hard prerequisite if you plan to **build from source**.
+You do **not** need to install Python yourself before running the pre-built installers — Boorie detects a system Python 3.10 – 3.13 and sets up an isolated virtual environment for you on first launch (details below). Python is only a hard prerequisite if you plan to **build from source**.
 
 ## 🚀 Quick Installation
 
@@ -78,7 +78,7 @@ The current source on `main` is **v1.4.2**; the latest release with downloadable
 
 1. **Prerequisites**
    - Node.js 18+ and npm
-   - Python 3.9+ with pip (only required to satisfy WNTR/guardrails dependencies — the in-app setup wizard will install the packages for you)
+   - Python 3.10 – 3.13 with pip (only required to satisfy WNTR/guardrails dependencies — the in-app setup wizard will install the packages for you)
    - Git
 
 2. **Clone Repository**
@@ -127,7 +127,7 @@ Older versions of this guide referenced standalone shell scripts (`setup-python-
 
 On every app start, `electron/handlers/setup.handler.ts` checks whether the required Python packages are present:
 
-1. It looks for a system Python 3.9+ (checking common locations such as Homebrew, `/usr/bin/python3`, the Microsoft Store/`AppData` Python on Windows, etc.).
+1. It looks for a system Python 3.10 – 3.13 (checking common locations such as Homebrew, `/usr/bin/python3`, the Microsoft Store/`AppData` Python on Windows, etc.).
 2. It creates (or reuses) an isolated virtual environment:
    - In a source checkout, it reuses the repo's own `venv-wntr/` folder if present.
    - In an installed/packaged app, it creates `venv-wntr/` inside the OS-specific Electron `userData` directory (writable after installation, unlike the app bundle itself).
@@ -231,7 +231,7 @@ npm run db:migrate
 
 2. **Confirm the Python/WNTR Setup Wizard Completes**
    - On first launch, the Setup Wizard should detect Python and finish installing packages without errors.
-   - If it reports "Python 3.9+ no encontrado", install Python from [python.org](https://www.python.org/) (or `brew install python@3.11` on macOS) and relaunch.
+   - If it reports "No se encontró un Python compatible (3.10 – 3.13)", install Python from [python.org](https://www.python.org/) (or `brew install python@3.11` on macOS) and relaunch.
 
 3. **Test WNTR Integration**
    - Open a hydraulic/network project in the app and import one of the sample EPANET files bundled in `test-files/` (e.g. `Net1v3.inp` or `simple-network.inp`) to confirm the bundled WNTR engine can load and simulate a network.
@@ -342,7 +342,7 @@ npm install --registry https://registry.npmjs.org/
 
 #### Issue: Python/WNTR not detected
 ```bash
-# Solution: Verify there's a Python 3.9+ on PATH
+# Solution: Verify there's a Python 3.10 – 3.13 on PATH
 which python3
 python3 --version
 

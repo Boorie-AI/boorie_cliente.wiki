@@ -19,7 +19,7 @@ As of the current codebase, Boorie no longer ships standalone shell scripts (`se
 
 This handler:
 
-1. **Locates a system Python 3.9+** by probing common install locations (Homebrew paths on macOS, `python`/`python3`/`py` on Windows, `/usr/bin/python3` on Linux).
+1. **Locates a system Python 3.10 – 3.13** by probing common install locations (Homebrew paths on macOS, `python`/`python3`/`py` on Windows, `/usr/bin/python3` on Linux).
 2. **Creates `venv-wntr/`** with `python -m venv` — in development this lives at the repo root (reused if it already exists), in a packaged build it's created inside the Electron `userData` directory (which is writable, unlike the installed app bundle).
 3. **Installs every required package** into that venv via `pip install --upgrade`, streaming progress back to the renderer over the `setup:progress` IPC event. The current package list (`REQUIRED_PACKAGES` in `setup.handler.ts`) is:
    - `numpy>=1.20`
@@ -44,7 +44,7 @@ In practice this means: on first run (or whenever dependencies are missing/broke
 
 If you prefer (or need) to set up the environment yourself — for example while developing without running the full Electron app — you can replicate what the setup handler does:
 
-1. **Install Python 3.9–3.13** (avoid relying on the macOS system Python for scientific packages):
+1. **Install Python 3.10–3.13** (avoid relying on the macOS system Python for scientific packages):
    - Homebrew: `brew install python@3.11`
    - pyenv: `pyenv install 3.11.0`
    - Or python.org / Miniconda/Anaconda
@@ -113,8 +113,8 @@ The detected Python environment doesn't have WNTR installed.
 2. Confirm the path points to a real Python 3 executable (`python3 --version`)
 3. If nothing is configured and auto-detection failed, install Python from python.org (Windows/Linux) or Homebrew (macOS) and restart Boorie — the in-app setup flow will pick it up
 
-### Python 3.9+ not found at all
-Install Python 3.9 or newer system-wide so the in-app setup wizard has something to build the venv from, then restart Boorie.
+### No compatible Python (3.10 – 3.13) found
+Install Python 3.10 – 3.13 system-wide so the in-app setup wizard has something to build the venv from, then restart Boorie.
 
 ## Development Tips
 

@@ -142,7 +142,7 @@ Note that the catalog endpoints use kebab-case (`wisdom:get-catalog`, `wisdom:in
 ## Installation and Prerequisites
 
 1. **Node.js 18+** for the development environment
-2. **Python 3.9+** with WNTR for hydraulic functionality (see the "WNTR-Python-Setup" wiki page)
+2. **Python 3.10 – 3.13** with WNTR for hydraulic functionality (see the "WNTR-Python-Setup" wiki page)
 3. **Electron 28** for the desktop application
 
 ### Development Commands

@@ -4,7 +4,7 @@
 
 ## Prerequisites
 - Node.js 18+ and npm
-- Python 3.9-3.13 (only needed to run WNTR/Guardrails features — the in-app Setup Wizard can auto-install everything into `venv-wntr/`, no manual Python setup required)
+- Python 3.10-3.13 (only needed to run WNTR/Guardrails features — the in-app Setup Wizard can auto-install everything into `venv-wntr/`, no manual Python setup required)
 - Git
 
 ## Install

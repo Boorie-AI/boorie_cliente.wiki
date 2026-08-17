@@ -29,7 +29,7 @@
 - **Git**: per clonar el repositori
 
 ### Requisits de Python (per a WNTR)
-- **Python**: 3.8 o superior
+- **Python**: 3.10 – 3.13 (la 3.9 i anteriors ja no funcionen; la 3.14 encara no té paquet de WNTR)
 - **Paquets**: numpy, scipy, pandas, networkx, matplotlib, wntr
 
 > Nota: a macOS, l'ús del Python del sistema amb llibreries compilades com NumPy/SciPy pot provocar errors de signatura de codi. Per això es recomana sempre un entorn virtual dedicat (`venv-wntr/`), tal com fa l'script `setup-python-wntr.sh`.

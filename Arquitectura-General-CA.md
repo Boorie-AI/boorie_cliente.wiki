@@ -46,7 +46,7 @@ Boorie està construït com una aplicació Electron moderna amb un frontend Reac
 - **SQLite**: Base de dades embeguda per a emmagatzematge local. La connexió es configura amb la variable `DATABASE_URL` a `.env`, normalment com a ruta a un fitxer local (p. ex. `file:./dev.db`)
 
 ### Capa d'Integració
-- **Python 3.8+**: Anàlisi hidràulica i integració WNTR
+- **Python 3.10 – 3.13**: Anàlisi hidràulica i integració WNTR
 - **WNTR** (>=0.5.0): Water Network Tool for Resilience
 - **NumPy/SciPy/pandas/networkx**: Biblioteques de computació científica
 - **Matplotlib**: Gràfics i visualització
